@@ -1,0 +1,52 @@
+﻿@model Raicu_Eva_Lab6.MovieRatingData
+
+@{
+    ViewData["Title"] = "Recomandare Film";
+}
+
+<div class="container" style="margin-top: 20px;">
+    <h2>Verifică Recomandare Film</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-controller="Movie" asp-action="Recommend" method="get">
+                <div class="form-group">
+                    <label>User ID:</label>
+                    <input type="number" name="userId" value="@ViewBag.UserId" class="form-control" />
+                </div>
+                <br />
+                <div class="form-group">
+                    <label>Movie ID:</label>
+                    <input type="number" name="movieId" value="@ViewBag.MovieId" class="form-control" />
+                </div>
+                <br />
+                <button type="submit" class="btn btn-primary">Obține Predicția</button>
+            </form>
+        </div>
+    </div>
+
+    <hr />
+
+    @if (ViewBag.Score != null)
+    {
+        <div class="alert alert-info">
+            <h4>Rezultat:</h4>
+            <p>Scorul prezis pentru Userul <strong>@ViewBag.UserId</strong> și Filmul <strong>@ViewBag.MovieId</strong> este:</p>
+            <h3>@ViewBag.Score</h3>
+            
+            @if ((float)ViewBag.Score > 3.5f)
+            {
+                <div style="color: green; font-weight: bold; font-size: 1.2em;">
+                    ✅ RECOMANDAT (Scor > 3.5)
+                </div>
+            }
+            else
+            {
+                <div style="color: red; font-weight: bold; font-size: 1.2em;">
+                    ❌ NU ESTE RECOMANDAT (Scor &lt 3.5)
+                </div>
+            }
+        </div>
+    }
+</div>
